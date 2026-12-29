@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claim-explanation-verifier"
+version = "1.0.0"
+description = "Insurance Claim-Decision & EOB Faithfulness Verifier with multi-signal XGBoost detection, policy clause auditing, 3-way adjuster triage, and Appeal-Defense audit reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    { name = "Abhishek Sachdeva" }
+]
+keywords = [
+    "insurance",
+    "claims-qa",
+    "eob-verification",
+    "hallucination-detection",
+    "nli",
+    "xgboost",
+    "fastapi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fastapi>=0.110.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "pydantic>=2.5.0",
+    "scikit-learn>=1.3.0",
+    "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "accelerate>=0.34.0",
+    "bitsandbytes>=0.44.0",
+    "huggingface-hub>=0.25.0",
+    "outlines>=0.1.0",
+    "safetensors>=0.4.0",
+    "sentencepiece>=0.2.0",
+    "tokenizers>=0.20.0",
+    "torch>=2.2.0",
+    "transformers>=4.45.0",
+    "xgboost>=2.1.0",
+]
+ui = [
+    "gradio>=4.40.0",
+    "plotly>=5.20.0",
+]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+verify-claims-batch = "claim_explanation_verifier.cli:main"
+claim-verifier-api = "claim_explanation_verifier.api.app:run_server"
+claim-verifier-ui = "claim_explanation_verifier.ui.app:launch"
+claim-verifier-eval = "claim_explanation_verifier.eval_runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

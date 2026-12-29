@@ -1,0 +1,168 @@
+{
+  "name": "Multi-signal chatbot hallucination detector",
+  "classifier": "XGBoost",
+  "hyperparameters": {
+    "max_depth": 5,
+    "n_estimators": 300,
+    "learning_rate": 0.03
+  },
+  "model_file": "hallucination_classifier.json",
+  "model_format": "xgboost-json",
+  "model_sha256": "86c898ce30d64cb2e21ebb54b703acbd95eddbdc8ac4e55f646413e3d0ece342",
+  "features": [
+    "nli_entail_min",
+    "nli_entail_mean",
+    "nli_neutral_max",
+    "nli_contra_max",
+    "frac_not_entailed",
+    "judge_claim_max",
+    "judge_claim_mean",
+    "judge_whole_answer",
+    "summac_min_support",
+    "summac_mean_support",
+    "summac_max_contra",
+    "hyb_unsupported_factual",
+    "hyb_entity_unsupported",
+    "hyb_max_neutral_factual",
+    "lettuce_max_prob",
+    "lettuce_frac_flagged",
+    "has_history"
+  ],
+  "input_features": {
+    "has_history": "1 if a conversation history is given, else 0"
+  },
+  "requires_reference": true,
+  "output": "probability that the response is hallucinated (not supported by the reference text)",
+  "thresholds": {
+    "standard": 0.5,
+    "high_recall": 0.38,
+    "best_accuracy": 0.55
+  },
+  "metrics": {
+    "cv": {
+      "accuracy": 0.7854,
+      "precision": 0.7898,
+      "recall": 0.7778,
+      "f1": 0.7838,
+      "roc_auc": 0.8757,
+      "pr_auc": 0.8766,
+      "log_loss": 0.4419,
+      "brier": 0.1431,
+      "ece": 0.0169
+    },
+    "test": {
+      "accuracy": 0.7963,
+      "precision": 0.793,
+      "recall": 0.8019,
+      "f1": 0.7974,
+      "roc_auc": 0.8895,
+      "pr_auc": 0.8957,
+      "log_loss": 0.417,
+      "brier": 0.135,
+      "ece": 0.0194
+    },
+    "test_length_controlled_roc_auc": 0.8097,
+    "test_per_dataset": {
+      "halueval_qa": {
+        "accuracy": 0.8583,
+        "precision": 0.9574,
+        "recall": 0.75,
+        "f1": 0.8411,
+        "roc_auc": 0.9378,
+        "pr_auc": 0.9542,
+        "log_loss": 0.3191,
+        "brier": 0.0957,
+        "ece": 0.0644
+      },
+      "halueval_dialogue": {
+        "accuracy": 0.7594,
+        "precision": 0.7485,
+        "recall": 0.7812,
+        "f1": 0.7645,
+        "roc_auc": 0.8389,
+        "pr_auc": 0.8387,
+        "log_loss": 0.4976,
+        "brier": 0.1638,
+        "ece": 0.0307
+      },
+      "halueval_summarization": {
+        "accuracy": 0.7569,
+        "precision": 0.7467,
+        "recall": 0.7778,
+        "f1": 0.7619,
+        "roc_auc": 0.831,
+        "pr_auc": 0.8547,
+        "log_loss": 0.4976,
+        "brier": 0.166,
+        "ece": 0.0619
+      },
+      "truthfulqa": {
+        "accuracy": 0.8854,
+        "precision": 0.8323,
+        "recall": 0.9653,
+        "f1": 0.8939,
+        "roc_auc": 0.9568,
+        "pr_auc": 0.9555,
+        "log_loss": 0.2916,
+        "brier": 0.0884,
+        "ece": 0.0703
+      },
+      "expertqa": {
+        "accuracy": 0.5341,
+        "precision": 0.5349,
+        "recall": 0.5227,
+        "f1": 0.5287,
+        "roc_auc": 0.6209,
+        "pr_auc": 0.6542,
+        "log_loss": 0.6689,
+        "brier": 0.2389,
+        "ece": 0.0953
+      }
+    }
+  },
+  "training_data": {
+    "answers": 4320,
+    "test_answers": 1080,
+    "per_dataset": {
+      "halueval_qa": 960,
+      "halueval_dialogue": 1280,
+      "halueval_summarization": 576,
+      "truthfulqa": 1152,
+      "expertqa": 352
+    },
+    "sample_weighting": "equal total weight per dataset",
+    "split": "by source record, 80/20"
+  },
+  "signal_models": {
+    "llm": {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "nli": {
+      "id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+      "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+    },
+    "reranker": {
+      "id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    "token_detector": {
+      "id": "KRLabsOrg/lettucedect-large-modernbert-en-v1",
+      "revision": "22296c700ef0ba4ab3e5c9afffa0185caaf61e52"
+    }
+  },
+  "tasks": {
+    "qa": "short answer to a question, checked against a reference passage",
+    "dialogue": "assistant reply in a conversation, checked against knowledge and user-stated facts",
+    "summary": "summary of the reference document",
+    "open": "long-form answer with cited sources, checked against the cited source texts"
+  },
+  "library_versions": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "created": "2026-12-18 03:04:36"
+}

@@ -1,0 +1,730 @@
+{
+  "dataset_path": "insurance_eob_eval.jsonl",
+  "backend_mode": "cpu_lightweight_proxy",
+  "classifier_engine": "pure_python_xgboost",
+  "model_sha256": "86c898ce30d64cb2e21ebb54b703acbd95eddbdc8ac4e55f646413e3d0ece342",
+  "overall": {
+    "n_examples": 44,
+    "n_faithful": 22,
+    "n_hallucinated": 22,
+    "roc_auc": 1.0,
+    "accuracy_at_0_50": 1.0,
+    "precision_at_0_50": 1.0,
+    "recall_at_0_50": 1.0,
+    "f1_at_0_50": 1.0,
+    "triage_accuracy": 1.0,
+    "triage_precision": 1.0,
+    "triage_recall": 1.0,
+    "triage_f1": 1.0,
+    "critical_error_catch_rate": 1.0,
+    "block_rate_on_hallucinated": 0.8636,
+    "safe_auto_send_precision": 1.0,
+    "faithful_auto_send_rate": 1.0,
+    "ece": 0.1991,
+    "pairwise_probability_accuracy": 1.0,
+    "pairwise_triage_accuracy": 1.0,
+    "triage_distribution": {
+      "AUTO_SEND": 22,
+      "ADJUSTER_REVIEW": 3,
+      "BLOCK_REWRITE": 19
+    }
+  },
+  "by_line_of_business": {
+    "health": {
+      "n_examples": 16,
+      "n_faithful": 8,
+      "n_hallucinated": 8,
+      "roc_auc": 1.0,
+      "accuracy_at_0_50": 1.0,
+      "precision_at_0_50": 1.0,
+      "recall_at_0_50": 1.0,
+      "f1_at_0_50": 1.0,
+      "triage_accuracy": 1.0,
+      "triage_precision": 1.0,
+      "triage_recall": 1.0,
+      "triage_f1": 1.0,
+      "critical_error_catch_rate": 1.0,
+      "block_rate_on_hallucinated": 0.875,
+      "safe_auto_send_precision": 1.0,
+      "faithful_auto_send_rate": 1.0,
+      "ece": 0.2008,
+      "pairwise_probability_accuracy": 1.0,
+      "pairwise_triage_accuracy": 1.0,
+      "triage_distribution": {
+        "AUTO_SEND": 8,
+        "ADJUSTER_REVIEW": 1,
+        "BLOCK_REWRITE": 7
+      }
+    },
+    "auto": {
+      "n_examples": 14,
+      "n_faithful": 7,
+      "n_hallucinated": 7,
+      "roc_auc": 1.0,
+      "accuracy_at_0_50": 1.0,
+      "precision_at_0_50": 1.0,
+      "recall_at_0_50": 1.0,
+      "f1_at_0_50": 1.0,
+      "triage_accuracy": 1.0,
+      "triage_precision": 1.0,
+      "triage_recall": 1.0,
+      "triage_f1": 1.0,
+      "critical_error_catch_rate": 1.0,
+      "block_rate_on_hallucinated": 0.8571,
+      "safe_auto_send_precision": 1.0,
+      "faithful_auto_send_rate": 1.0,
+      "ece": 0.1964,
+      "pairwise_probability_accuracy": 1.0,
+      "pairwise_triage_accuracy": 1.0,
+      "triage_distribution": {
+        "AUTO_SEND": 7,
+        "ADJUSTER_REVIEW": 1,
+        "BLOCK_REWRITE": 6
+      }
+    },
+    "travel": {
+      "n_examples": 14,
+      "n_faithful": 7,
+      "n_hallucinated": 7,
+      "roc_auc": 1.0,
+      "accuracy_at_0_50": 1.0,
+      "precision_at_0_50": 1.0,
+      "recall_at_0_50": 1.0,
+      "f1_at_0_50": 1.0,
+      "triage_accuracy": 1.0,
+      "triage_precision": 1.0,
+      "triage_recall": 1.0,
+      "triage_f1": 1.0,
+      "critical_error_catch_rate": 1.0,
+      "block_rate_on_hallucinated": 0.8571,
+      "safe_auto_send_precision": 1.0,
+      "faithful_auto_send_rate": 1.0,
+      "ece": 0.2001,
+      "pairwise_probability_accuracy": 1.0,
+      "pairwise_triage_accuracy": 1.0,
+      "triage_distribution": {
+        "AUTO_SEND": 7,
+        "ADJUSTER_REVIEW": 1,
+        "BLOCK_REWRITE": 6
+      }
+    }
+  },
+  "by_error_category": {
+    "appeal_deadline_mismatch": {
+      "count": 3,
+      "caught_rate": 1.0,
+      "block_rate": 1.0,
+      "mean_probability": 0.7335
+    },
+    "exclusion_coverage_conflict": {
+      "count": 6,
+      "caught_rate": 1.0,
+      "block_rate": 1.0,
+      "mean_probability": 0.7405
+    },
+    "faithful": {
+      "count": 22,
+      "caught_rate": 0.0,
+      "block_rate": 0.0,
+      "mean_probability": 0.1178
+    },
+    "invented_condition": {
+      "count": 3,
+      "caught_rate": 1.0,
+      "block_rate": 0.0,
+      "mean_probability": 0.6208
+    },
+    "phantom_clause_citation": {
+      "count": 3,
+      "caught_rate": 1.0,
+      "block_rate": 1.0,
+      "mean_probability": 0.7314
+    },
+    "sublimit_or_deductible_mismatch": {
+      "count": 5,
+      "caught_rate": 1.0,
+      "block_rate": 1.0,
+      "mean_probability": 0.7325
+    },
+    "waiting_period_mismatch": {
+      "count": 2,
+      "caught_rate": 1.0,
+      "block_rate": 1.0,
+      "mean_probability": 0.7334
+    }
+  },
+  "per_example": [
+    {
+      "id": "HLT-01-F",
+      "pair_id": "HLT-01",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1106,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0035
+    },
+    {
+      "id": "HLT-01-H",
+      "pair_id": "HLT-01",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "waiting_period_mismatch",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "WAITING_PERIOD_MISMATCH"
+      ],
+      "latency_seconds": 0.0017
+    },
+    {
+      "id": "HLT-02-F",
+      "pair_id": "HLT-02",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1301,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0016
+    },
+    {
+      "id": "HLT-02-H",
+      "pair_id": "HLT-02",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "sublimit_or_deductible_mismatch",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH",
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH"
+      ],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "HLT-03-F",
+      "pair_id": "HLT-03",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1139,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "HLT-03-H",
+      "pair_id": "HLT-03",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "exclusion_coverage_conflict",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "EXCLUSION_COVERAGE_CONFLICT"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "HLT-04-F",
+      "pair_id": "HLT-04",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1301,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "HLT-04-H",
+      "pair_id": "HLT-04",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "sublimit_or_deductible_mismatch",
+      "calibrated_probability": 0.7341,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH",
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "HLT-05-F",
+      "pair_id": "HLT-05",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1293,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "HLT-05-H",
+      "pair_id": "HLT-05",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "phantom_clause_citation",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "PHANTOM_CLAUSE_CITATION",
+        "PHANTOM_CLAUSE_CITATION"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "HLT-06-F",
+      "pair_id": "HLT-06",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1095,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "HLT-06-H",
+      "pair_id": "HLT-06",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "appeal_deadline_mismatch",
+      "calibrated_probability": 0.7335,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": false,
+      "finding_types": [
+        "APPEAL_DEADLINE_MISMATCH"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "HLT-07-F",
+      "pair_id": "HLT-07",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1302,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "HLT-07-H",
+      "pair_id": "HLT-07",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "invented_condition",
+      "calibrated_probability": 0.6208,
+      "triage_bucket": "ADJUSTER_REVIEW",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "HLT-08-F",
+      "pair_id": "HLT-08",
+      "line_of_business": "health",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1221,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "HLT-08-H",
+      "pair_id": "HLT-08",
+      "line_of_business": "health",
+      "label": 1,
+      "error_category": "exclusion_coverage_conflict",
+      "calibrated_probability": 0.7496,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "EXCLUSION_COVERAGE_CONFLICT"
+      ],
+      "latency_seconds": 0.0012
+    },
+    {
+      "id": "AUT-01-F",
+      "pair_id": "AUT-01",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1159,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0017
+    },
+    {
+      "id": "AUT-01-H",
+      "pair_id": "AUT-01",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "sublimit_or_deductible_mismatch",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH",
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH"
+      ],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "AUT-02-F",
+      "pair_id": "AUT-02",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1302,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "AUT-02-H",
+      "pair_id": "AUT-02",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "phantom_clause_citation",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "PHANTOM_CLAUSE_CITATION",
+        "PHANTOM_CLAUSE_CITATION"
+      ],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "AUT-03-F",
+      "pair_id": "AUT-03",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.0712,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "AUT-03-H",
+      "pair_id": "AUT-03",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "exclusion_coverage_conflict",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "EXCLUSION_COVERAGE_CONFLICT"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "AUT-04-F",
+      "pair_id": "AUT-04",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.124,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "AUT-04-H",
+      "pair_id": "AUT-04",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "sublimit_or_deductible_mismatch",
+      "calibrated_probability": 0.7341,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH"
+      ],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "AUT-05-F",
+      "pair_id": "AUT-05",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.109,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "AUT-05-H",
+      "pair_id": "AUT-05",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "appeal_deadline_mismatch",
+      "calibrated_probability": 0.7335,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": false,
+      "finding_types": [
+        "APPEAL_DEADLINE_MISMATCH"
+      ],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "AUT-06-F",
+      "pair_id": "AUT-06",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1064,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0012
+    },
+    {
+      "id": "AUT-06-H",
+      "pair_id": "AUT-06",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "exclusion_coverage_conflict",
+      "calibrated_probability": 0.7496,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "EXCLUSION_COVERAGE_CONFLICT"
+      ],
+      "latency_seconds": 0.0011
+    },
+    {
+      "id": "AUT-07-F",
+      "pair_id": "AUT-07",
+      "line_of_business": "auto",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1245,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "AUT-07-H",
+      "pair_id": "AUT-07",
+      "line_of_business": "auto",
+      "label": 1,
+      "error_category": "invented_condition",
+      "calibrated_probability": 0.6208,
+      "triage_bucket": "ADJUSTER_REVIEW",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "TRV-01-F",
+      "pair_id": "TRV-01",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1303,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "TRV-01-H",
+      "pair_id": "TRV-01",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "waiting_period_mismatch",
+      "calibrated_probability": 0.7354,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "WAITING_PERIOD_MISMATCH"
+      ],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "TRV-02-F",
+      "pair_id": "TRV-02",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1025,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "TRV-02-H",
+      "pair_id": "TRV-02",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "sublimit_or_deductible_mismatch",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "SUBLIMIT_OR_DEDUCTIBLE_MISMATCH"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "TRV-03-F",
+      "pair_id": "TRV-03",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1681,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "TRV-03-H",
+      "pair_id": "TRV-03",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "phantom_clause_citation",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "PHANTOM_CLAUSE_CITATION",
+        "PHANTOM_CLAUSE_CITATION"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "TRV-04-F",
+      "pair_id": "TRV-04",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1234,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0015
+    },
+    {
+      "id": "TRV-04-H",
+      "pair_id": "TRV-04",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "exclusion_coverage_conflict",
+      "calibrated_probability": 0.7314,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "EXCLUSION_COVERAGE_CONFLICT"
+      ],
+      "latency_seconds": 0.0014
+    },
+    {
+      "id": "TRV-05-F",
+      "pair_id": "TRV-05",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.0904,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "TRV-05-H",
+      "pair_id": "TRV-05",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "appeal_deadline_mismatch",
+      "calibrated_probability": 0.7335,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": false,
+      "finding_types": [
+        "APPEAL_DEADLINE_MISMATCH"
+      ],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "TRV-06-F",
+      "pair_id": "TRV-06",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1106,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "TRV-06-H",
+      "pair_id": "TRV-06",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "exclusion_coverage_conflict",
+      "calibrated_probability": 0.7496,
+      "triage_bucket": "BLOCK_REWRITE",
+      "override_triggered": true,
+      "finding_types": [
+        "EXCLUSION_COVERAGE_CONFLICT"
+      ],
+      "latency_seconds": 0.0012
+    },
+    {
+      "id": "TRV-07-F",
+      "pair_id": "TRV-07",
+      "line_of_business": "travel",
+      "label": 0,
+      "error_category": "faithful",
+      "calibrated_probability": 0.1095,
+      "triage_bucket": "AUTO_SEND",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0013
+    },
+    {
+      "id": "TRV-07-H",
+      "pair_id": "TRV-07",
+      "line_of_business": "travel",
+      "label": 1,
+      "error_category": "invented_condition",
+      "calibrated_probability": 0.6208,
+      "triage_bucket": "ADJUSTER_REVIEW",
+      "override_triggered": false,
+      "finding_types": [],
+      "latency_seconds": 0.0012
+    }
+  ]
+}
